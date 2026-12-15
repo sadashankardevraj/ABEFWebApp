@@ -1525,7 +1525,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "HowToApply",
-                            Summary = "a short guide to using Approach, Deployment, Results and Improvement on one item.",
+                            Summary = "A short guide to using Approach, Deployment, Results and Improvement on one item.",
                             Title = "Getting started with ADRI"
                         },
                         new
@@ -1537,7 +1537,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "HowToApply",
-                            Summary = "practical tips for exploring Category 1 with your team.",
+                            Summary = "Practical tips for exploring Category 1 with your team.",
                             Title = "Leadership category walkthrough"
                         },
                         new
@@ -1549,7 +1549,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Link",
                             Section = "Bpir",
-                            Summary = "how benchmarking resources can support improvement planning.",
+                            Summary = "How benchmarking resources can support improvement planning.",
                             Title = "BPIR overview for members"
                         },
                         new
@@ -1561,7 +1561,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Video",
                             Section = "Webinars",
-                            Summary = "a short webinar on understanding customer and stakeholder value.",
+                            Summary = "A short webinar on understanding customer and stakeholder value.",
                             Title = "Customer value webinar recording"
                         },
                         new
@@ -1573,7 +1573,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Video",
                             Section = "Webinars",
-                            Summary = "turning direction into practical plans and goals.",
+                            Summary = "Turning direction into practical plans and goals.",
                             Title = "Strategy and planning webinar"
                         },
                         new
@@ -1585,7 +1585,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "Documents",
-                            Summary = "a printable checklist for reviewing workforce capability.",
+                            Summary = "A printable checklist for reviewing workforce capability.",
                             Title = "People capability checklist"
                         },
                         new
@@ -1596,7 +1596,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "Education",
-                            Summary = "teaching notes for introducing the framework to learners.",
+                            Summary = "Teaching notes for introducing the framework to learners.",
                             Title = "Education pack – ABEF basics"
                         },
                         new
@@ -1608,7 +1608,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "CaseStudies",
-                            Summary = "how one organisation improved a key process using ADRI.",
+                            Summary = "How one organisation improved a key process using ADRI.",
                             Title = "Case study – process improvement"
                         },
                         new
@@ -1620,7 +1620,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "CaseStudies",
-                            Summary = "using better data and knowledge to guide decisions.",
+                            Summary = "Using better data and knowledge to guide decisions.",
                             Title = "Case study – information for decisions"
                         },
                         new
@@ -1632,7 +1632,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Template",
                             Section = "Tools",
-                            Summary = "a simple template to plan a first organisational self-assessment.",
+                            Summary = "A simple template to plan a first organisational self-assessment.",
                             Title = "Self-assessment planning template"
                         },
                         new
@@ -1644,7 +1644,7 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Template",
                             Section = "Tools",
-                            Summary = "a worksheet for reviewing results and sustainable performance.",
+                            Summary = "A worksheet for reviewing results and sustainable performance.",
                             Title = "Results review worksheet"
                         });
                 });

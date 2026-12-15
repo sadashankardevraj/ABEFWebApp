@@ -687,7 +687,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 2,
                 Title = "Getting started with ADRI",
-                Summary = "a short guide to using Approach, Deployment, Results and Improvement on one item.",
+                Summary = "A short guide to using Approach, Deployment, Results and Improvement on one item.",
                 Section = "HowToApply",
                 ResourceType = "PDF",
                 CategoryId = 1,
@@ -700,7 +700,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 3,
                 Title = "Leadership category walkthrough",
-                Summary = "practical tips for exploring Category 1 with your team.",
+                Summary = "Practical tips for exploring Category 1 with your team.",
                 Section = "HowToApply",
                 ResourceType = "PDF",
                 CategoryId = 1,
@@ -713,7 +713,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 4,
                 Title = "BPIR overview for members",
-                Summary = "how benchmarking resources can support improvement planning.",
+                Summary = "How benchmarking resources can support improvement planning.",
                 Section = "Bpir",
                 ResourceType = "Link",
                 CategoryId = 7,
@@ -726,7 +726,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 5,
                 Title = "Customer value webinar recording",
-                Summary = "a short webinar on understanding customer and stakeholder value.",
+                Summary = "A short webinar on understanding customer and stakeholder value.",
                 Section = "Webinars",
                 ResourceType = "Video",
                 CategoryId = 2,
@@ -739,7 +739,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 6,
                 Title = "Strategy and planning webinar",
-                Summary = "turning direction into practical plans and goals.",
+                Summary = "Turning direction into practical plans and goals.",
                 Section = "Webinars",
                 ResourceType = "Video",
                 CategoryId = 3,
@@ -752,7 +752,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 7,
                 Title = "People capability checklist",
-                Summary = "a printable checklist for reviewing workforce capability.",
+                Summary = "A printable checklist for reviewing workforce capability.",
                 Section = "Documents",
                 ResourceType = "PDF",
                 CategoryId = 4,
@@ -765,7 +765,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 8,
                 Title = "Education pack – ABEF basics",
-                Summary = "teaching notes for introducing the framework to learners.",
+                Summary = "Teaching notes for introducing the framework to learners.",
                 Section = "Education",
                 ResourceType = "PDF",
                 CategoryId = null,
@@ -778,7 +778,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 9,
                 Title = "Case study – process improvement",
-                Summary = "how one organisation improved a key process using ADRI.",
+                Summary = "How one organisation improved a key process using ADRI.",
                 Section = "CaseStudies",
                 ResourceType = "PDF",
                 CategoryId = 6,
@@ -791,7 +791,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 10,
                 Title = "Case study – information for decisions",
-                Summary = "using better data and knowledge to guide decisions.",
+                Summary = "Using better data and knowledge to guide decisions.",
                 Section = "CaseStudies",
                 ResourceType = "PDF",
                 CategoryId = 5,
@@ -804,7 +804,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 11,
                 Title = "Self-assessment planning template",
-                Summary = "a simple template to plan a first organisational self-assessment.",
+                Summary = "A simple template to plan a first organisational self-assessment.",
                 Section = "Tools",
                 ResourceType = "Template",
                 CategoryId = 7,
@@ -817,7 +817,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             {
                 Id = 12,
                 Title = "Results review worksheet",
-                Summary = "a worksheet for reviewing results and sustainable performance.",
+                Summary = "A worksheet for reviewing results and sustainable performance.",
                 Section = "Tools",
                 ResourceType = "Template",
                 CategoryId = 7,

@@ -72,8 +72,12 @@ public class EvaluatorController : Controller
         return View(items);
     }
 
+    /// <summary>Legacy URL kept so /Evaluator/View/{id} still works.</summary>
     [HttpGet]
-    public async Task<IActionResult> View(int id)
+    public Task<IActionResult> View(int id) => Review(id);
+
+    [HttpGet]
+    public async Task<IActionResult> Review(int id)
     {
         var viewModel = await _resultsService.BuildForSubmittedAsync(id);
         if (viewModel is null)
@@ -82,6 +86,6 @@ public class EvaluatorController : Controller
         }
 
         viewModel.IsEvaluatorView = true;
-        return View("~/Views/Assessment/Results.cshtml", viewModel);
+        return base.View("~/Views/Assessment/Results.cshtml", viewModel);
     }
 }
