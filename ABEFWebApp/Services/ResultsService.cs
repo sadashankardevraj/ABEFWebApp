@@ -50,6 +50,28 @@ public class ResultsService
             return null;
         }
 
+        return await BuildFromAssessmentAsync(assessment);
+    }
+
+    public async Task<AssessmentResultsViewModel?> BuildForSubmittedAsync(int assessmentId)
+    {
+        var assessment = await _db.Assessments
+            .AsNoTracking()
+            .FirstOrDefaultAsync(a =>
+                a.Id == assessmentId
+                && a.Status == "Submitted"
+                && a.SubmittedAt != null);
+
+        if (assessment is null || assessment.SubmittedAt is null)
+        {
+            return null;
+        }
+
+        return await BuildFromAssessmentAsync(assessment);
+    }
+
+    private async Task<AssessmentResultsViewModel> BuildFromAssessmentAsync(Models.Assessment assessment)
+    {
         var categories = await _db.Categories
             .AsNoTracking()
             .OrderBy(c => c.Number)
@@ -64,7 +86,7 @@ public class ResultsService
 
         var answers = await _db.AssessmentAnswers
             .AsNoTracking()
-            .Where(a => a.AssessmentId == assessmentId)
+            .Where(a => a.AssessmentId == assessment.Id)
             .ToDictionaryAsync(a => a.QuestionId);
 
         var categoryById = categories.ToDictionary(c => c.Id);

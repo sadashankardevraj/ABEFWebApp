@@ -1,0 +1,111 @@
+@model ABEFWebApp.Models.ViewModels.AdminStatisticsViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Site statistics";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var chartLabels = Model.DailyViews.Select(d => d.Day.ToString("dd MMM")).ToArray();
+    var chartValues = Model.DailyViews.Select(d => d.Views).ToArray();
+    var chartJson = JsonSerializer.Serialize(new { labels = chartLabels, values = chartValues });
+}
+
+<h1 class="admin-page-title">Site statistics</h1>
+<p class="admin-page-lead">Page view analytics for the site.</p>
+
+<div class="admin-stat-grid admin-stat-grid-2">
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Total page views</span>
+        <span class="admin-stat-value">@Model.TotalPageViews</span>
+    </article>
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Last 7 days</span>
+        <span class="admin-stat-value">@Model.PageViewsLast7Days</span>
+    </article>
+</div>
+
+<article class="admin-chart-card">
+    <h2>Page views — last 14 days</h2>
+    <div class="admin-chart-wrap">
+        <canvas id="adminPageViewsChart" aria-label="Line chart of page views per day"></canvas>
+    </div>
+</article>
+
+<article class="admin-table-card">
+    <h2>Top 10 pages</h2>
+    @if (Model.TopPages.Count == 0)
+    {
+        <p class="admin-help">No page views recorded yet.</p>
+    }
+    else
+    {
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Path</th>
+                        <th scope="col">Views</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ var rank = 1; }
+                    @foreach (var topPage in Model.TopPages)
+                    {
+                        <tr>
+                            <td data-label="#">@rank</td>
+                            <td data-label="Path"><code>@topPage.Path</code></td>
+                            <td data-label="Views">@topPage.Views</td>
+                        </tr>
+                        rank++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</article>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        (function () {
+            const data = @Html.Raw(chartJson);
+            const navy = '#0A1A3A';
+            const red = '#8B1010';
+
+            new Chart(document.getElementById('adminPageViewsChart'), {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Page views',
+                        data: data.values,
+                        borderColor: red,
+                        backgroundColor: 'rgba(139, 16, 16, 0.15)',
+                        fill: true,
+                        tension: 0.25,
+                        pointBackgroundColor: red,
+                        pointBorderColor: '#fff',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { precision: 0, color: navy },
+                            grid: { color: 'rgba(10, 26, 58, 0.08)' }
+                        },
+                        x: {
+                            ticks: { color: navy },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        })();
+    </script>
+}

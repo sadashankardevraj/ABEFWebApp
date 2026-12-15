@@ -410,13 +410,7 @@ public class AssessmentController : Controller
     [HttpGet("ExportCsv/{id:int}")]
     public async Task<IActionResult> ExportCsv(int id)
     {
-        var user = await _userManager.GetUserAsync(User);
-        if (user is null)
-        {
-            return Challenge();
-        }
-
-        var viewModel = await _resultsService.BuildAsync(id, user.Id);
+        var viewModel = await GetResultsForCurrentUserAsync(id);
         if (viewModel is null)
         {
             return NotFound();
@@ -431,13 +425,7 @@ public class AssessmentController : Controller
     [HttpGet("ExportPdf/{id:int}")]
     public async Task<IActionResult> ExportPdf(int id)
     {
-        var user = await _userManager.GetUserAsync(User);
-        if (user is null)
-        {
-            return Challenge();
-        }
-
-        var viewModel = await _resultsService.BuildAsync(id, user.Id);
+        var viewModel = await GetResultsForCurrentUserAsync(id);
         if (viewModel is null)
         {
             return NotFound();
@@ -446,6 +434,22 @@ public class AssessmentController : Controller
         var pdf = _resultsService.BuildPdf(viewModel);
         var fileName = ResultsService.BuildExportFileName(viewModel, "pdf");
         return File(pdf, "application/pdf", fileName);
+    }
+
+    private async Task<AssessmentResultsViewModel?> GetResultsForCurrentUserAsync(int id)
+    {
+        var user = await _userManager.GetUserAsync(User);
+        if (user is null)
+        {
+            return null;
+        }
+
+        if (User.IsInRole("Evaluator") || User.IsInRole("Admin"))
+        {
+            return await _resultsService.BuildForSubmittedAsync(id);
+        }
+
+        return await _resultsService.BuildAsync(id, user.Id);
     }
 
     private async Task<Assessment?> GetOwnedAssessmentAsync(int id, string userId, bool track = false)

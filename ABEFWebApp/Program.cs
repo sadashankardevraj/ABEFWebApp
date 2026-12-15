@@ -1,4 +1,5 @@
 using ABEFWebApp.Data;
+using ABEFWebApp.Middleware;
 using ABEFWebApp.Models;
 using ABEFWebApp.Services;
 using Microsoft.AspNetCore.Identity;
@@ -69,6 +70,7 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<PageViewTrackingMiddleware>();
 
 app.MapStaticAssets();
 

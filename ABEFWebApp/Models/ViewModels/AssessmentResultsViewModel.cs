@@ -25,6 +25,26 @@ public class AssessmentResultsViewModel
     public IReadOnlyList<AssessmentRecommendationViewModel> Recommendations { get; init; } = [];
 
     public IReadOnlyList<AssessmentResultItemViewModel> Items { get; init; } = [];
+
+    /// <summary>
+    /// When true, the results page is shown to an evaluator/admin (read-only review).
+    /// </summary>
+    public bool IsEvaluatorView { get; set; }
+}
+
+public class EvaluatorAssessmentListItemViewModel
+{
+    public int Id { get; init; }
+
+    public string OrganisationName { get; init; } = string.Empty;
+
+    public string UserName { get; init; } = string.Empty;
+
+    public DateTime SubmittedAt { get; init; }
+
+    public decimal OverallPercentage { get; init; }
+
+    public string OverallLevel { get; init; } = string.Empty;
 }
 
 public class AssessmentResultItemViewModel

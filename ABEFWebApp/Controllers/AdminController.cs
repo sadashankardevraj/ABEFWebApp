@@ -66,6 +66,59 @@ public class AdminController : Controller
     }
 
     [HttpGet]
+    public async Task<IActionResult> Statistics()
+    {
+        var now = DateTime.UtcNow;
+        var last7Days = now.AddDays(-7);
+        var last14DaysStart = now.Date.AddDays(-13);
+
+        var totalViews = await _db.PageViews.AsNoTracking().CountAsync();
+        var viewsLast7Days = await _db.PageViews
+            .AsNoTracking()
+            .CountAsync(p => p.VisitedAt >= last7Days);
+
+        var topPages = await _db.PageViews
+            .AsNoTracking()
+            .GroupBy(p => p.Path)
+            .Select(g => new AdminTopPageViewModel
+            {
+                Path = g.Key,
+                Views = g.Count()
+            })
+            .OrderByDescending(x => x.Views)
+            .Take(10)
+            .ToListAsync();
+
+        var recentVisits = await _db.PageViews
+            .AsNoTracking()
+            .Where(p => p.VisitedAt >= last14DaysStart)
+            .Select(p => p.VisitedAt)
+            .ToListAsync();
+
+        var dailyLookup = recentVisits
+            .GroupBy(d => d.Date)
+            .ToDictionary(g => g.Key, g => g.Count());
+        var daily = new List<AdminDailyPageViewViewModel>();
+        for (var i = 0; i < 14; i++)
+        {
+            var day = last14DaysStart.AddDays(i).Date;
+            daily.Add(new AdminDailyPageViewViewModel
+            {
+                Day = day,
+                Views = dailyLookup.TryGetValue(day, out var count) ? count : 0
+            });
+        }
+
+        return View(new AdminStatisticsViewModel
+        {
+            TotalPageViews = totalViews,
+            PageViewsLast7Days = viewsLast7Days,
+            TopPages = topPages,
+            DailyViews = daily
+        });
+    }
+
+    [HttpGet]
     public async Task<IActionResult> Users()
     {
         var users = await _userManager.Users

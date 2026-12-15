@@ -1,13 +1,56 @@
+@model IReadOnlyList<ABEFWebApp.Models.ViewModels.EvaluatorAssessmentListItemViewModel>
 @{
-    ViewData["Title"] = "Evaluator Area";
+    ViewData["Title"] = "Submitted assessments";
 }
 
-<section class="abef-page">
+<section class="abef-page evaluator-page">
     <div class="container">
-        <h1 class="abef-page-title">Evaluator Area</h1>
-        <p class="abef-page-lead">Evaluator Area - review submitted assessments (coming later)</p>
-        <div class="abef-page-actions">
-            <a class="btn btn-member" asp-controller="Member" asp-action="Dashboard">Back to Dashboard</a>
-        </div>
+        <h1 class="abef-page-title">Submitted assessments</h1>
+        <p class="abef-page-lead">
+            Review organisational self-assessments. Results are read-only — answers cannot be edited.
+        </p>
+
+        @if (Model.Count == 0)
+        {
+            <p class="dashboard-empty">No submitted assessments yet.</p>
+        }
+        else
+        {
+            <div class="assessment-my-table-wrap">
+                <table class="assessment-my-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Organisation</th>
+                            <th scope="col">User</th>
+                            <th scope="col">Submitted</th>
+                            <th scope="col">Overall score</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td data-label="Organisation">@item.OrganisationName</td>
+                                <td data-label="User">@item.UserName</td>
+                                <td data-label="Submitted">@item.SubmittedAt.ToLocalTime().ToString("d MMM yyyy")</td>
+                                <td data-label="Overall score">
+                                    <span class="assessment-my-score">@item.OverallPercentage.ToString("0")%</span>
+                                    <span class="evaluator-level">@item.OverallLevel</span>
+                                </td>
+                                <td data-label="Action">
+                                    <a class="btn btn-member assessment-my-action"
+                                       asp-controller="Evaluator"
+                                       asp-action="View"
+                                       asp-route-id="@item.Id">View</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <a class="abef-back-link" asp-controller="Member" asp-action="Dashboard">← Back to Dashboard</a>
     </div>
 </section>

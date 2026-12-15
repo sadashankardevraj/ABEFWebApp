@@ -21,6 +21,10 @@
             <p class="assessment-results-submitted">
                 Submitted @Model.SubmittedAt.ToLocalTime().ToString("d MMMM yyyy, h:mm tt")
             </p>
+            @if (Model.IsEvaluatorView)
+            {
+                <p class="assessment-results-readonly">Read-only review — answers cannot be edited.</p>
+            }
         </header>
 
         <article class="assessment-results-summary">
@@ -180,9 +184,18 @@
                asp-controller="Assessment"
                asp-action="ExportCsv"
                asp-route-id="@Model.AssessmentId">Download CSV</a>
-            <a class="btn btn-member-outline"
-               asp-controller="Assessment"
-               asp-action="My">Back to My Assessments</a>
+            @if (Model.IsEvaluatorView)
+            {
+                <a class="btn btn-member-outline"
+                   asp-controller="Evaluator"
+                   asp-action="Index">Back to submitted assessments</a>
+            }
+            else
+            {
+                <a class="btn btn-member-outline"
+                   asp-controller="Assessment"
+                   asp-action="My">Back to My Assessments</a>
+            }
         </div>
     </div>
 </section>

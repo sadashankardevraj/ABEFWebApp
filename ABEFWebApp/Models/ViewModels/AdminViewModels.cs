@@ -14,6 +14,26 @@ public class AdminDashboardViewModel
     public int UnreadContactCount { get; init; }
 }
 
+public class AdminStatisticsViewModel
+{
+    public int TotalPageViews { get; init; }
+    public int PageViewsLast7Days { get; init; }
+    public IReadOnlyList<AdminTopPageViewModel> TopPages { get; init; } = [];
+    public IReadOnlyList<AdminDailyPageViewViewModel> DailyViews { get; init; } = [];
+}
+
+public class AdminTopPageViewModel
+{
+    public string Path { get; init; } = string.Empty;
+    public int Views { get; init; }
+}
+
+public class AdminDailyPageViewViewModel
+{
+    public DateTime Day { get; init; }
+    public int Views { get; init; }
+}
+
 public class AdminUserListItemViewModel
 {
     public string Id { get; init; } = string.Empty;

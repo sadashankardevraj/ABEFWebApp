@@ -8,6 +8,8 @@
         <nav class="admin-menu">
             <a class="admin-menu-link @(action is "Index" ? "active" : null)"
                asp-controller="Admin" asp-action="Index">Dashboard</a>
+            <a class="admin-menu-link @(action is "Statistics" ? "active" : null)"
+               asp-controller="Admin" asp-action="Statistics">Site statistics</a>
             <a class="admin-menu-link @(action is "Users" ? "active" : null)"
                asp-controller="Admin" asp-action="Users">Users</a>
             <a class="admin-menu-link @(action is "Resources" or "CreateResource" or "EditResource" ? "active" : null)"

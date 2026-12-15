@@ -3901,6 +3901,21 @@ a.home-journey-card:focus {
   font-weight: 500;
 }
 
+.evaluator-level {
+  display: block;
+  margin-top: 0.15rem;
+  color: rgba(10, 26, 58, 0.6);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.assessment-results-readonly {
+  margin: 0.55rem 0 0;
+  color: var(--bea-red);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
 .assessment-results-header {
   margin-bottom: 1.25rem;
 }
@@ -4557,6 +4572,40 @@ a.home-journey-card:focus {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.85rem;
+}
+
+.admin-stat-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 1.25rem;
+}
+
+.admin-chart-card,
+.admin-table-card {
+  margin-bottom: 1.25rem;
+  background: #fff;
+  border: 1px solid rgba(10, 26, 58, 0.1);
+  border-radius: 0.75rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 1px 2px rgba(10, 26, 58, 0.04);
+}
+
+.admin-chart-card h2,
+.admin-table-card h2 {
+  margin: 0 0 0.85rem;
+  color: var(--bea-navy);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.admin-chart-wrap {
+  position: relative;
+  height: 280px;
+}
+
+.admin-table-card .admin-table-wrap {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 .admin-stat-card {

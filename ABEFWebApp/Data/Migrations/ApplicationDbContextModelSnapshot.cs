@@ -1275,6 +1275,37 @@ namespace ABEFWebApp.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ABEFWebApp.Models.PageView", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("UserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("VisitedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Path");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("VisitedAt");
+
+                    b.ToTable("PageViews");
+                });
+
             modelBuilder.Entity("ABEFWebApp.Models.Principle", b =>
                 {
                     b.Property<int>("Id")
@@ -1824,6 +1855,16 @@ namespace ABEFWebApp.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("ABEFWebApp.Models.PageView", b =>
+                {
+                    b.HasOne("ABEFWebApp.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ABEFWebApp.Models.Resource", b =>
