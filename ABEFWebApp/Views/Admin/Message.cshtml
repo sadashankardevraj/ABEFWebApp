@@ -1,0 +1,49 @@
+@model ABEFWebApp.Models.ViewModels.AdminContactDetailViewModel
+@{
+    ViewData["Title"] = "Contact message";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-head">
+    <div>
+        <h1 class="admin-page-title">Message</h1>
+        <p class="admin-page-lead">Received @Model.CreatedAt.ToLocalTime().ToString("d MMMM yyyy, h:mm tt")</p>
+    </div>
+    <a class="btn btn-member-outline" asp-action="Messages">Back to list</a>
+</div>
+
+<article class="admin-message-card">
+    <dl class="admin-message-meta">
+        <div>
+            <dt>Name</dt>
+            <dd>@Model.Name</dd>
+        </div>
+        <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:@Model.Email">@Model.Email</a></dd>
+        </div>
+        <div>
+            <dt>Organisation</dt>
+            <dd>@(Model.Organisation ?? "—")</dd>
+        </div>
+        <div>
+            <dt>Status</dt>
+            <dd>
+                <span class="admin-badge @(Model.IsRead ? "is-active" : "is-unread-badge")">
+                    @(Model.IsRead ? "Read" : "Unread")
+                </span>
+            </dd>
+        </div>
+    </dl>
+    <div class="admin-message-body">
+        <h2>Message</h2>
+        <p>@Model.Message</p>
+    </div>
+    @if (!Model.IsRead)
+    {
+        <form method="post" asp-action="MarkMessageRead" asp-route-id="@Model.Id">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-member">Mark as read</button>
+        </form>
+    }
+</article>

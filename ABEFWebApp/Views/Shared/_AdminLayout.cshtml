@@ -1,0 +1,38 @@
+@{
+    Layout = "_Layout";
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
+}
+<div class="admin-shell">
+    <aside class="admin-sidebar" aria-label="Admin menu">
+        <p class="admin-sidebar-title">Admin</p>
+        <nav class="admin-menu">
+            <a class="admin-menu-link @(action is "Index" ? "active" : null)"
+               asp-controller="Admin" asp-action="Index">Dashboard</a>
+            <a class="admin-menu-link @(action is "Users" ? "active" : null)"
+               asp-controller="Admin" asp-action="Users">Users</a>
+            <a class="admin-menu-link @(action is "Resources" or "CreateResource" or "EditResource" ? "active" : null)"
+               asp-controller="Admin" asp-action="Resources">Resources</a>
+            <a class="admin-menu-link @(action is "Events" or "CreateEvent" or "EditEvent" ? "active" : null)"
+               asp-controller="Admin" asp-action="Events">Events</a>
+            <a class="admin-menu-link @(action is "Messages" or "Message" ? "active" : null)"
+               asp-controller="Admin" asp-action="Messages">Contact messages</a>
+        </nav>
+        <a class="admin-back-link" asp-controller="Member" asp-action="Dashboard">← Member Dashboard</a>
+    </aside>
+
+    <div class="admin-main">
+        @if (TempData["Success"] is string success && !string.IsNullOrWhiteSpace(success))
+        {
+            <div class="admin-success" role="status">@success</div>
+        }
+        @if (TempData["Error"] is string error && !string.IsNullOrWhiteSpace(error))
+        {
+            <div class="admin-error" role="alert">@error</div>
+        }
+        @RenderBody()
+    </div>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

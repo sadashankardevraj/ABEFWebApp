@@ -1,0 +1,42 @@
+@model IReadOnlyList<ABEFWebApp.Models.ViewModels.AdminContactListItemViewModel>
+@{
+    ViewData["Title"] = "Contact messages";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="admin-page-title">Contact messages</h1>
+<p class="admin-page-lead">Newest messages first. Opening a message marks it as read.</p>
+
+<div class="admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th scope="col">From</th>
+                <th scope="col">Email</th>
+                <th scope="col">Preview</th>
+                <th scope="col">Received</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="@(item.IsRead ? null : "is-unread")">
+                    <td data-label="From">@item.Name</td>
+                    <td data-label="Email">@item.Email</td>
+                    <td data-label="Preview">@item.Preview</td>
+                    <td data-label="Received">@item.CreatedAt.ToLocalTime().ToString("d MMM yyyy, HH:mm")</td>
+                    <td data-label="Status">
+                        <span class="admin-badge @(item.IsRead ? "is-active" : "is-unread-badge")">
+                            @(item.IsRead ? "Read" : "Unread")
+                        </span>
+                    </td>
+                    <td data-label="Actions">
+                        <a class="btn btn-member admin-mini-btn" asp-action="Message" asp-route-id="@item.Id">Open</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

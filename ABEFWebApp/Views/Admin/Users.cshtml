@@ -1,0 +1,81 @@
+@model ABEFWebApp.Models.ViewModels.AdminUsersPageViewModel
+@{
+    ViewData["Title"] = "Admin Users";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="admin-page-title">Users</h1>
+<p class="admin-page-lead">Change roles and lock or unlock accounts.</p>
+
+<div class="admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Organisation</th>
+                <th scope="col">Role</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td data-label="Name">@user.Name</td>
+                    <td data-label="Email">@user.Email</td>
+                    <td data-label="Organisation">@(user.Organisation ?? "—")</td>
+                    <td data-label="Role">
+                        <form method="post" asp-action="ChangeRole" class="admin-inline-form">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="UserId" value="@user.Id" />
+                            <select name="Role" class="admin-select" aria-label="Role for @user.Email">
+                                @foreach (var role in Model.RoleOptions)
+                                {
+                                    if (string.Equals(role.Value, user.Role, StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <option value="@role.Value" selected>@role.Text</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@role.Value">@role.Text</option>
+                                    }
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-member-outline admin-mini-btn">Save</button>
+                        </form>
+                    </td>
+                    <td data-label="Status">
+                        @if (user.IsLocked)
+                        {
+                            <span class="admin-badge is-locked">Locked</span>
+                        }
+                        else
+                        {
+                            <span class="admin-badge is-active">Active</span>
+                        }
+                    </td>
+                    <td data-label="Actions">
+                        @if (user.IsLocked)
+                        {
+                            <form method="post" asp-action="UnlockUser" class="admin-inline-form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="UserId" value="@user.Id" />
+                                <button type="submit" class="btn btn-member admin-mini-btn">Unlock</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form method="post" asp-action="LockUser" class="admin-inline-form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="UserId" value="@user.Id" />
+                                <button type="submit" class="btn btn-member-outline admin-mini-btn">Lock</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

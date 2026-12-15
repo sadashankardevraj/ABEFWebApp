@@ -1,0 +1,55 @@
+@model ABEFWebApp.Models.ViewModels.AdminResourceFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="admin-field">
+    <label asp-for="Title"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="admin-field">
+    <label asp-for="Summary"></label>
+    <textarea asp-for="Summary" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Summary" class="text-danger"></span>
+</div>
+
+<div class="admin-field-row">
+    <div class="admin-field">
+        <label asp-for="Section"></label>
+        <select asp-for="Section" asp-items="Model.SectionOptions" class="form-select"></select>
+        <span asp-validation-for="Section" class="text-danger"></span>
+    </div>
+    <div class="admin-field">
+        <label asp-for="ResourceType"></label>
+        <select asp-for="ResourceType" asp-items="Model.TypeOptions" class="form-select"></select>
+        <span asp-validation-for="ResourceType" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="admin-field-row">
+    <div class="admin-field">
+        <label asp-for="CategoryId">Category</label>
+        <select asp-for="CategoryId" asp-items="Model.CategoryOptions" class="form-select"></select>
+    </div>
+    <div class="admin-field">
+        <label asp-for="ExternalUrl">External URL</label>
+        <input asp-for="ExternalUrl" class="form-control" />
+        <span asp-validation-for="ExternalUrl" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="admin-field">
+    <label asp-for="UploadFile">PDF file</label>
+    <input asp-for="UploadFile" type="file" accept="application/pdf,.pdf" class="form-control" />
+    <span asp-validation-for="UploadFile" class="text-danger"></span>
+    @if (!string.IsNullOrWhiteSpace(Model.ExistingFileName))
+    {
+        <p class="admin-help">Current file: @Model.ExistingFileName</p>
+    }
+</div>
+
+<div class="admin-field form-check">
+    <input asp-for="IsPublished" class="form-check-input" />
+    <label asp-for="IsPublished" class="form-check-label">Published</label>
+</div>

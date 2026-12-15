@@ -1,0 +1,21 @@
+@model ABEFWebApp.Models.ViewModels.AdminResourceFormViewModel
+@{
+    ViewData["Title"] = "Add resource";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="admin-page-title">Add resource</h1>
+<p class="admin-page-lead">Upload an optional PDF (max 10 MB).</p>
+
+<form method="post" asp-action="CreateResource" enctype="multipart/form-data" class="admin-form">
+    @Html.AntiForgeryToken()
+    <partial name="_ResourceFormFields" model="Model" />
+    <div class="admin-form-actions">
+        <button type="submit" class="btn btn-member">Save resource</button>
+        <a class="btn btn-member-outline" asp-action="Resources">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

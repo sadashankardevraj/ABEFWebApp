@@ -1,0 +1,55 @@
+@model IReadOnlyList<ABEFWebApp.Models.ViewModels.AdminEventListItemViewModel>
+@{
+    ViewData["Title"] = "Admin Events";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-head">
+    <div>
+        <h1 class="admin-page-title">Events</h1>
+        <p class="admin-page-lead">Add, edit and publish events.</p>
+    </div>
+    <a class="btn btn-member" asp-action="CreateEvent">Add event</a>
+</div>
+
+<div class="admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Date</th>
+                <th scope="col">Location</th>
+                <th scope="col">Type</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td data-label="Title">@item.Title</td>
+                    <td data-label="Date">@item.Date.ToString("d MMM yyyy, HH:mm")</td>
+                    <td data-label="Location">@item.Location</td>
+                    <td data-label="Type">@item.Type</td>
+                    <td data-label="Status">
+                        <span class="admin-badge @(item.IsPublished ? "is-active" : "is-locked")">
+                            @(item.IsPublished ? "Published" : "Unpublished")
+                        </span>
+                    </td>
+                    <td data-label="Actions">
+                        <div class="admin-actions">
+                            <a class="btn btn-member-outline admin-mini-btn" asp-action="EditEvent" asp-route-id="@item.Id">Edit</a>
+                            <form method="post" asp-action="ToggleEventPublish" asp-route-id="@item.Id">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-member admin-mini-btn">
+                                    @(item.IsPublished ? "Unpublish" : "Publish")
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,13 +1,35 @@
+@model ABEFWebApp.Models.ViewModels.AdminDashboardViewModel
 @{
-    ViewData["Title"] = "Admin Panel";
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<section class="abef-page">
-    <div class="container">
-        <h1 class="abef-page-title">Admin Panel</h1>
-        <p class="abef-page-lead">Admin Panel - coming in Week 11</p>
-        <div class="abef-page-actions">
-            <a class="btn btn-member" asp-controller="Member" asp-action="Dashboard">Back to Dashboard</a>
-        </div>
-    </div>
-</section>
+<h1 class="admin-page-title">Dashboard</h1>
+<p class="admin-page-lead">Overview of users, content and messages.</p>
+
+<div class="admin-stat-grid">
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Users</span>
+        <span class="admin-stat-value">@Model.UserCount</span>
+    </article>
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Members</span>
+        <span class="admin-stat-value">@Model.MemberCount</span>
+    </article>
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Submitted assessments</span>
+        <span class="admin-stat-value">@Model.SubmittedAssessmentCount</span>
+    </article>
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Resources</span>
+        <span class="admin-stat-value">@Model.ResourceCount</span>
+    </article>
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Events</span>
+        <span class="admin-stat-value">@Model.EventCount</span>
+    </article>
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Unread messages</span>
+        <span class="admin-stat-value">@Model.UnreadContactCount</span>
+    </article>
+</div>
