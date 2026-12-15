@@ -1,0 +1,68 @@
+@model ABEFWebApp.Models.ViewModels.SearchViewModel
+@using ABEFWebApp.Controllers
+@{
+    ViewData["Title"] = string.IsNullOrWhiteSpace(Model.Query) ? "Search" : $"Search: {Model.Query}";
+}
+
+<section class="abef-page search-page">
+    <div class="container">
+        <h1 class="abef-page-title">Search</h1>
+
+        <form class="search-page-form" method="get" asp-controller="Search" asp-action="Index" role="search">
+            <label class="visually-hidden" for="searchPageQ">Search the site</label>
+            <div class="search-page-form-row">
+                <input id="searchPageQ"
+                       type="search"
+                       name="q"
+                       value="@Model.Query"
+                       class="search-page-input"
+                       placeholder="Search categories, items, principles, events…"
+                       autofocus />
+                <button type="submit" class="btn btn-member">Search</button>
+            </div>
+        </form>
+
+        @if (!Model.HasQuery)
+        {
+            <p class="abef-page-lead">Enter a word or phrase to search the site.</p>
+        }
+        else if (Model.TotalCount == 0)
+        {
+            <div class="search-empty">
+                <p class="search-empty-title">No results for ‘@Model.Query’</p>
+                <p class="search-empty-text">Try another term, or explore these areas:</p>
+                <div class="search-empty-links">
+                    <a class="btn btn-member" asp-controller="Categories" asp-action="Index">7 Categories</a>
+                    <a class="btn btn-member-outline" asp-controller="KnowledgeHub" asp-action="Index">Knowledge Hub</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <p class="search-summary">
+                @Model.TotalCount result@(Model.TotalCount == 1 ? null : "s") for ‘@Model.Query’
+            </p>
+
+            @foreach (var group in Model.Groups)
+            {
+                <section class="search-group">
+                    <h2 class="search-group-title">
+                        @group.Type
+                        <span class="search-group-count">@group.Count</span>
+                    </h2>
+                    <ul class="search-results">
+                        @foreach (var item in group.Results)
+                        {
+                            <li class="search-result-card">
+                                <a class="search-result-link" href="@item.Url">
+                                    <h3>@Html.Raw(SearchController.Highlight(item.Title, Model.Query))</h3>
+                                    <p>@Html.Raw(SearchController.Highlight(item.Snippet, Model.Query))</p>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+        }
+    </div>
+</section>

@@ -92,6 +92,65 @@ body {
   color: var(--bea-red);
 }
 
+.site-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.site-search {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 10.5rem;
+  max-width: 14rem;
+  border: 1px solid rgba(10, 26, 58, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.site-search:focus-within {
+  border-color: var(--bea-red);
+  box-shadow: 0 0 0 0.15rem rgba(139, 16, 16, 0.18);
+}
+
+.site-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--bea-navy);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.45rem 0.15rem 0.45rem 0.9rem;
+  outline: none;
+}
+
+.site-search-input::placeholder {
+  color: rgba(10, 26, 58, 0.45);
+}
+
+.site-search-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--bea-red);
+  font-size: 0.95rem;
+}
+
+.site-search-btn:hover,
+.site-search-btn:focus {
+  color: #6f0d0d;
+}
+
 .site-auth {
   display: flex;
   align-items: center;
@@ -2371,11 +2430,161 @@ a.home-journey-card:focus {
     padding: 0.5rem 0;
   }
 
-  .site-auth {
+  .site-toolbar {
+    width: 100%;
     margin-left: 0;
     margin-bottom: 0.5rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-search {
+    max-width: none;
+    width: 100%;
+  }
+
+  .site-auth {
+    margin-left: 0;
     flex-wrap: wrap;
   }
+}
+
+.search-page-form {
+  margin: 0 0 1.5rem;
+}
+
+.search-page-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 40rem;
+}
+
+.search-page-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  border: 1px solid rgba(10, 26, 58, 0.16);
+  border-radius: 999px;
+  padding: 0.65rem 1.1rem;
+  color: var(--bea-navy);
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+.search-page-input:focus {
+  outline: none;
+  border-color: var(--bea-red);
+  box-shadow: 0 0 0 0.15rem rgba(139, 16, 16, 0.18);
+}
+
+.search-summary {
+  margin: 0 0 1.5rem;
+  color: rgba(10, 26, 58, 0.7);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.search-group {
+  margin-bottom: 1.75rem;
+}
+
+.search-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.85rem;
+  color: var(--bea-navy);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.search-group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(139, 16, 16, 0.1);
+  color: var(--bea-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.search-result-card {
+  background: #fff;
+  border: 1px solid rgba(10, 26, 58, 0.1);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(10, 26, 58, 0.04);
+}
+
+.search-result-link {
+  display: block;
+  padding: 1rem 1.15rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.search-result-link:hover,
+.search-result-link:focus {
+  background: rgba(139, 16, 16, 0.03);
+}
+
+.search-result-link h3 {
+  margin: 0 0 0.35rem;
+  color: var(--bea-navy);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.search-result-link p {
+  margin: 0;
+  color: rgba(10, 26, 58, 0.75);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.search-hit {
+  background: rgba(139, 16, 16, 0.16);
+  color: inherit;
+  padding: 0 0.1em;
+  border-radius: 0.15rem;
+}
+
+.search-empty {
+  max-width: 36rem;
+  padding: 1.35rem 1.4rem;
+  background: #fff;
+  border: 1px solid rgba(10, 26, 58, 0.1);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(10, 26, 58, 0.04);
+}
+
+.search-empty-title {
+  margin: 0 0 0.45rem;
+  color: var(--bea-navy);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.search-empty-text {
+  margin: 0 0 1.15rem;
+  color: rgba(10, 26, 58, 0.75);
+}
+
+.search-empty-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* Auth forms (Identity) */
