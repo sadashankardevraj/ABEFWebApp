@@ -1525,8 +1525,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "HowToApply",
-                            Summary = "Sample content: a short guide to using Approach, Deployment, Results and Improvement on one item.",
-                            Title = "Sample: Getting started with ADRI"
+                            Summary = "a short guide to using Approach, Deployment, Results and Improvement on one item.",
+                            Title = "Getting started with ADRI"
                         },
                         new
                         {
@@ -1537,8 +1537,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "HowToApply",
-                            Summary = "Sample content: practical tips for exploring Category 1 with your team.",
-                            Title = "Sample: Leadership category walkthrough"
+                            Summary = "practical tips for exploring Category 1 with your team.",
+                            Title = "Leadership category walkthrough"
                         },
                         new
                         {
@@ -1549,8 +1549,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Link",
                             Section = "Bpir",
-                            Summary = "Sample content: how benchmarking resources can support improvement planning.",
-                            Title = "Sample: BPIR overview for members"
+                            Summary = "how benchmarking resources can support improvement planning.",
+                            Title = "BPIR overview for members"
                         },
                         new
                         {
@@ -1561,8 +1561,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Video",
                             Section = "Webinars",
-                            Summary = "Sample content: a short webinar on understanding customer and stakeholder value.",
-                            Title = "Sample: Customer value webinar recording"
+                            Summary = "a short webinar on understanding customer and stakeholder value.",
+                            Title = "Customer value webinar recording"
                         },
                         new
                         {
@@ -1573,8 +1573,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Video",
                             Section = "Webinars",
-                            Summary = "Sample content: turning direction into practical plans and goals.",
-                            Title = "Sample: Strategy and planning webinar"
+                            Summary = "turning direction into practical plans and goals.",
+                            Title = "Strategy and planning webinar"
                         },
                         new
                         {
@@ -1585,8 +1585,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "Documents",
-                            Summary = "Sample content: a printable checklist for reviewing workforce capability.",
-                            Title = "Sample: People capability checklist"
+                            Summary = "a printable checklist for reviewing workforce capability.",
+                            Title = "People capability checklist"
                         },
                         new
                         {
@@ -1596,8 +1596,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "Education",
-                            Summary = "Sample content: teaching notes for introducing the framework to learners.",
-                            Title = "Sample: Education pack – ABEF basics"
+                            Summary = "teaching notes for introducing the framework to learners.",
+                            Title = "Education pack – ABEF basics"
                         },
                         new
                         {
@@ -1608,8 +1608,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "CaseStudies",
-                            Summary = "Sample content: how one organisation improved a key process using ADRI.",
-                            Title = "Sample: Case study – process improvement"
+                            Summary = "how one organisation improved a key process using ADRI.",
+                            Title = "Case study – process improvement"
                         },
                         new
                         {
@@ -1620,8 +1620,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "PDF",
                             Section = "CaseStudies",
-                            Summary = "Sample content: using better data and knowledge to guide decisions.",
-                            Title = "Sample: Case study – information for decisions"
+                            Summary = "using better data and knowledge to guide decisions.",
+                            Title = "Case study – information for decisions"
                         },
                         new
                         {
@@ -1632,8 +1632,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Template",
                             Section = "Tools",
-                            Summary = "Sample content: a simple template to plan a first organisational self-assessment.",
-                            Title = "Sample: Self-assessment planning template"
+                            Summary = "a simple template to plan a first organisational self-assessment.",
+                            Title = "Self-assessment planning template"
                         },
                         new
                         {
@@ -1644,8 +1644,8 @@ namespace ABEFWebApp.Data.Migrations
                             IsPublished = true,
                             ResourceType = "Template",
                             Section = "Tools",
-                            Summary = "Sample content: a worksheet for reviewing results and sustainable performance.",
-                            Title = "Sample: Results review worksheet"
+                            Summary = "a worksheet for reviewing results and sustainable performance.",
+                            Title = "Results review worksheet"
                         });
                 });
 

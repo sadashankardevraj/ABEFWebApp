@@ -1,4 +1,6 @@
 using ABEFWebApp.Data;
+using ABEFWebApp.Helpers;
+using ABEFWebApp.Models;
 using ABEFWebApp.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,57 +18,57 @@ public class KnowledgeHubController : Controller
     [
         new()
         {
-            Key = "YourCopyOfAbef",
-            Title = "Your Copy of ABEF",
+            Key = nameof(ResourceSection.YourCopyOfAbef),
+            Title = EnumDisplayHelper.GetDisplayName(ResourceSection.YourCopyOfAbef),
             Description = "Member copy of the framework and related materials.",
             IconClass = "bi-journal-bookmark-fill"
         },
         new()
         {
-            Key = "HowToApply",
-            Title = "How to Apply ABEF",
+            Key = nameof(ResourceSection.HowToApply),
+            Title = EnumDisplayHelper.GetDisplayName(ResourceSection.HowToApply),
             Description = "Practical guides for using the framework day to day.",
             IconClass = "bi-lightbulb-fill"
         },
         new()
         {
-            Key = "Bpir",
-            Title = "BPIR Resource",
+            Key = nameof(ResourceSection.Bpir),
+            Title = EnumDisplayHelper.GetDisplayName(ResourceSection.Bpir),
             Description = "Benchmarking and improvement resources for members.",
             IconClass = "bi-bar-chart-fill"
         },
         new()
         {
-            Key = "Webinars",
-            Title = "Webinars",
+            Key = nameof(ResourceSection.Webinars),
+            Title = EnumDisplayHelper.GetDisplayName(ResourceSection.Webinars),
             Description = "Recorded sessions and learning from BEA events.",
             IconClass = "bi-camera-video-fill"
         },
         new()
         {
-            Key = "Documents",
-            Title = "Documents",
+            Key = nameof(ResourceSection.Documents),
+            Title = EnumDisplayHelper.GetDisplayName(ResourceSection.Documents),
             Description = "Checklists, notes and supporting documents.",
             IconClass = "bi-file-earmark-text-fill"
         },
         new()
         {
-            Key = "Education",
-            Title = "Education",
+            Key = nameof(ResourceSection.Education),
+            Title = EnumDisplayHelper.GetDisplayName(ResourceSection.Education),
             Description = "Teaching and learning packs for educators.",
             IconClass = "bi-mortarboard-fill"
         },
         new()
         {
-            Key = "CaseStudies",
-            Title = "Case Studies",
+            Key = nameof(ResourceSection.CaseStudies),
+            Title = EnumDisplayHelper.GetDisplayName(ResourceSection.CaseStudies),
             Description = "Examples of how organisations apply excellence.",
             IconClass = "bi-building"
         },
         new()
         {
-            Key = "Tools",
-            Title = "Tools & Resources",
+            Key = nameof(ResourceSection.Tools),
+            Title = EnumDisplayHelper.GetDisplayName(ResourceSection.Tools),
             Description = "Templates and worksheets you can use straight away.",
             IconClass = "bi-tools"
         }
@@ -399,7 +401,8 @@ public class KnowledgeHubController : Controller
     }
 
     private static Dictionary<string, string> GetSectionTitleMap() =>
-        SectionDefinitions.ToDictionary(s => s.Key, s => s.Title);
+        Enum.GetValues<ResourceSection>()
+            .ToDictionary(s => s.ToString(), s => EnumDisplayHelper.GetDisplayName(s));
 
     private static (string? Url, string? Label) GetGlossaryRelatedLink(string term) =>
         term.ToLowerInvariant() switch

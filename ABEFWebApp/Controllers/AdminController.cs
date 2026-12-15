@@ -1,4 +1,5 @@
 using ABEFWebApp.Data;
+using ABEFWebApp.Helpers;
 using ABEFWebApp.Models;
 using ABEFWebApp.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -15,10 +16,7 @@ public class AdminController : Controller
     private static readonly string[] AppRoles = ["Member", "Evaluator", "Admin"];
     private static readonly string[] ResourceTypes = ["PDF", "Video", "Link", "Template"];
     private static readonly string[] ResourceSections =
-    [
-        "YourCopyOfAbef", "HowToApply", "Bpir", "Webinars",
-        "Documents", "Education", "CaseStudies", "Tools"
-    ];
+        Enum.GetValues<ResourceSection>().Select(s => s.ToString()).ToArray();
     private static readonly string[] EventTypes = ["Webinar", "Workshop", "Conference"];
     private const long MaxPdfBytes = 10 * 1024 * 1024;
 
@@ -605,7 +603,7 @@ public class AdminController : Controller
             .ToListAsync();
 
         model.SectionOptions = ResourceSections
-            .Select(s => new SelectListItem(s, s, s == model.Section))
+            .Select(s => new SelectListItem(EnumDisplayHelper.GetDisplayName<ResourceSection>(s), s, s == model.Section))
             .ToList();
         model.TypeOptions = ResourceTypes
             .Select(t => new SelectListItem(t, t, t == model.ResourceType))

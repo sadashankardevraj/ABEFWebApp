@@ -1,3 +1,4 @@
+@using ABEFWebApp.Helpers
 @model IReadOnlyList<ABEFWebApp.Models.ViewModels.AdminResourceListItemViewModel>
 @{
     ViewData["Title"] = "Admin Resources";
@@ -35,7 +36,7 @@
                             <span class="admin-file-tag">PDF</span>
                         }
                     </td>
-                    <td data-label="Section">@item.Section</td>
+                    <td data-label="Section">@(EnumDisplayHelper.GetDisplayName<ResourceSection>(item.Section))</td>
                     <td data-label="Type">@item.ResourceType</td>
                     <td data-label="Status">
                         <span class="admin-badge @(item.IsPublished ? "is-active" : "is-locked")">

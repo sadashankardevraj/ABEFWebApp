@@ -686,8 +686,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 2,
-                Title = "Sample: Getting started with ADRI",
-                Summary = "Sample content: a short guide to using Approach, Deployment, Results and Improvement on one item.",
+                Title = "Getting started with ADRI",
+                Summary = "a short guide to using Approach, Deployment, Results and Improvement on one item.",
                 Section = "HowToApply",
                 ResourceType = "PDF",
                 CategoryId = 1,
@@ -699,8 +699,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 3,
-                Title = "Sample: Leadership category walkthrough",
-                Summary = "Sample content: practical tips for exploring Category 1 with your team.",
+                Title = "Leadership category walkthrough",
+                Summary = "practical tips for exploring Category 1 with your team.",
                 Section = "HowToApply",
                 ResourceType = "PDF",
                 CategoryId = 1,
@@ -712,8 +712,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 4,
-                Title = "Sample: BPIR overview for members",
-                Summary = "Sample content: how benchmarking resources can support improvement planning.",
+                Title = "BPIR overview for members",
+                Summary = "how benchmarking resources can support improvement planning.",
                 Section = "Bpir",
                 ResourceType = "Link",
                 CategoryId = 7,
@@ -725,8 +725,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 5,
-                Title = "Sample: Customer value webinar recording",
-                Summary = "Sample content: a short webinar on understanding customer and stakeholder value.",
+                Title = "Customer value webinar recording",
+                Summary = "a short webinar on understanding customer and stakeholder value.",
                 Section = "Webinars",
                 ResourceType = "Video",
                 CategoryId = 2,
@@ -738,8 +738,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 6,
-                Title = "Sample: Strategy and planning webinar",
-                Summary = "Sample content: turning direction into practical plans and goals.",
+                Title = "Strategy and planning webinar",
+                Summary = "turning direction into practical plans and goals.",
                 Section = "Webinars",
                 ResourceType = "Video",
                 CategoryId = 3,
@@ -751,8 +751,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 7,
-                Title = "Sample: People capability checklist",
-                Summary = "Sample content: a printable checklist for reviewing workforce capability.",
+                Title = "People capability checklist",
+                Summary = "a printable checklist for reviewing workforce capability.",
                 Section = "Documents",
                 ResourceType = "PDF",
                 CategoryId = 4,
@@ -764,8 +764,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 8,
-                Title = "Sample: Education pack – ABEF basics",
-                Summary = "Sample content: teaching notes for introducing the framework to learners.",
+                Title = "Education pack – ABEF basics",
+                Summary = "teaching notes for introducing the framework to learners.",
                 Section = "Education",
                 ResourceType = "PDF",
                 CategoryId = null,
@@ -777,8 +777,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 9,
-                Title = "Sample: Case study – process improvement",
-                Summary = "Sample content: how one organisation improved a key process using ADRI.",
+                Title = "Case study – process improvement",
+                Summary = "how one organisation improved a key process using ADRI.",
                 Section = "CaseStudies",
                 ResourceType = "PDF",
                 CategoryId = 6,
@@ -790,8 +790,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 10,
-                Title = "Sample: Case study – information for decisions",
-                Summary = "Sample content: using better data and knowledge to guide decisions.",
+                Title = "Case study – information for decisions",
+                Summary = "using better data and knowledge to guide decisions.",
                 Section = "CaseStudies",
                 ResourceType = "PDF",
                 CategoryId = 5,
@@ -803,8 +803,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 11,
-                Title = "Sample: Self-assessment planning template",
-                Summary = "Sample content: a simple template to plan a first organisational self-assessment.",
+                Title = "Self-assessment planning template",
+                Summary = "a simple template to plan a first organisational self-assessment.",
                 Section = "Tools",
                 ResourceType = "Template",
                 CategoryId = 7,
@@ -816,8 +816,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             new Resource
             {
                 Id = 12,
-                Title = "Sample: Results review worksheet",
-                Summary = "Sample content: a worksheet for reviewing results and sustainable performance.",
+                Title = "Results review worksheet",
+                Summary = "a worksheet for reviewing results and sustainable performance.",
                 Section = "Tools",
                 ResourceType = "Template",
                 CategoryId = 7,
