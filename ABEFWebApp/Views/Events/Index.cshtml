@@ -48,10 +48,20 @@
                                 @evt.Date.ToString("h:mm tt")
                             </p>
                             <p class="event-description">@evt.ShortDescription</p>
-                            <a class="btn btn-member event-card-btn"
-                               href="@(string.IsNullOrWhiteSpace(evt.RegisterUrl) ? "#" : evt.RegisterUrl)">
-                                Find out more
-                            </a>
+                            @if (!string.IsNullOrWhiteSpace(evt.RegisterUrl))
+                            {
+                                <a class="btn btn-member event-card-btn"
+                                   href="@evt.RegisterUrl"
+                                   rel="noopener noreferrer">
+                                    Find out more
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="btn btn-member event-card-btn is-disabled" aria-disabled="true">
+                                    Details coming soon
+                                </span>
+                            }
                         </div>
                     </article>
                 }

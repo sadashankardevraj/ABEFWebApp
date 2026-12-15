@@ -42,15 +42,17 @@
     <link rel="stylesheet" href="~/ABEFWebApp.styles.css" asp-append-version="true" />
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
-        <nav class="navbar navbar-expand-lg navbar-light site-navbar">
+        <nav class="navbar navbar-expand-lg navbar-light site-navbar" aria-label="Main">
             <div class="container site-navbar-inner">
                 <a class="navbar-brand site-logo" asp-area="" asp-controller="Home" asp-action="Index">
                     <img src="~/images/bea-logo.png" alt="Business Excellence Australia" asp-append-version="true" />
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavbar"
-                        aria-controls="siteNavbar" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+                <button class="navbar-toggler site-nav-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#siteNavbar"
+                        aria-controls="siteNavbar" aria-expanded="false" aria-label="Open menu">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="siteNavbar">
                     <ul class="navbar-nav site-nav mx-lg-auto">
@@ -76,7 +78,8 @@
                                 Knowledge Hub
                                 @if (!isSignedIn)
                                 {
-                                    <i class="bi bi-lock-fill nav-lock-icon" aria-hidden="true" title="Members only"></i>
+                                    <i class="bi bi-lock-fill nav-lock-icon" aria-hidden="true"></i>
+                                    <span class="visually-hidden">(members only)</span>
                                 }
                             </a>
                         </li>
@@ -125,7 +128,7 @@
         </nav>
     </header>
 
-    <main role="main" class="site-main">
+    <main id="main-content" role="main" class="site-main" tabindex="-1">
         @RenderBody()
     </main>
 
